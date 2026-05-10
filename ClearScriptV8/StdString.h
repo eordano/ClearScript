@@ -180,7 +180,14 @@ public:
 
     std::string ToUTF8() const
     {
-        return UTF8Converter().to_bytes(m_Value);
+        try
+        {
+            return UTF8Converter().to_bytes(m_Value);
+        }
+        catch (...)
+        {
+            return {};
+        }
     }
 
     //-------------------------------------------------------------------------
