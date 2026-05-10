@@ -2051,6 +2051,13 @@ namespace Microsoft.ClearScript.Test
             TestTypedArray<double>("Float64");
         }
 
+        [TestMethod, TestCategory("BugFix")]
+        public void BugFix_LoneSurrogateInThrownValueDoesNotCrashEngine()
+        {
+            TestUtil.AssertException<ScriptEngineException>(() => engine.Execute("throw '\\uDC00';"));
+            Assert.AreEqual(2, engine.Evaluate("1 + 1"));
+        }
+
         // ReSharper restore InconsistentNaming
 
         #endregion
